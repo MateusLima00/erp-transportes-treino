@@ -1,0 +1,10 @@
+pandas>=2.2
+numpy>=1.26
+SQLAlchemy>=2.0
+pyodbc>=5.1
+python-dotenv>=1.0
+Faker>=25.0
+tqdm>=4.66
+plotly>=5.22
+streamlit>=1.36
+pytest>=8.0

@@ -1,0 +1,23 @@
+# Ambiente
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Dados gerados (grandes demais para o Git)
+data/
+*.csv
+*.parquet
+*.bak
+*.mdf
+*.ldf
+mssql_data/
+
+# IDE / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+.DS_Store
