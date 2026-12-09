@@ -2,7 +2,8 @@
 
 Banco de dados em **SQL Server** que imita a estrutura do **TOTVS Protheus** de uma
 transportadora **fictícia** de grande porte, com operação **rodoviária e portuária**.
-Cada setor da empresa tem suas tabelas, um gerador de dados e um **painel de análise em Python**.
+Cada setor da empresa tem suas tabelas e um gerador de dados (feitos com apoio do Claude Code)
+e um **painel de análise em Python** com consultas SQL que eu escrevo à mão para praticar.
 
 > ⚠️ **Todos os dados são fictícios**, gerados por script. Nenhum dado real de empresa,
 > cliente ou funcionário é usado. Nomes de tabelas e campos seguem o padrão do Protheus
@@ -44,10 +45,10 @@ Cada setor da empresa tem suas tabelas, um gerador de dados e um **painel de an�
 ├── shared/                 # código Python comum (conexão, utilitários)
 ├── gerador/                # orquestrador da geração de dados
 ├── setores/<setor>/
-│   ├── README.md           # especificação do setor (tabelas, regras, volumes, KPIs)
-│   ├── sql/                # DDL e consultas do setor
+│   ├── README.md           # especificação do setor (tabelas, regras, volumes, KPIs do painel)
+│   ├── sql/                # DDL, conferência e consultas/ (minhas consultas de estudo)
 │   ├── seed/               # gerador de dados do setor
-│   └── painel/             # painel de análise do setor
+│   └── painel/             # meu painel de análise do setor
 └── paineis/                # app principal que reúne os painéis
 ```
 
