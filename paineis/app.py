@@ -1,4 +1,7 @@
-"""App Streamlit que reúne os painéis de todos os setores (implementado na Fase 0)."""
+"""App Streamlit que reúne os painéis de todos os setores.
+
+Ponto de partida para os meus painéis — construídos à mão, para praticar Python.
+"""
 import streamlit as st
 
 st.set_page_config(page_title="NovaRota — Painéis", layout="wide")
@@ -12,4 +15,3 @@ SETORES = [
 ]
 setor = st.sidebar.radio("Setor", SETORES)
 st.info(f"Painel de {setor}: em construção.")
-# TODO: importar setores/<setor>/painel/painel.py e chamar render()

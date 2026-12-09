@@ -5,19 +5,25 @@ via Pull Request `dev → main` (ver `docs/04-git-github.md`). A coluna Branch �
 para quando passar a usar branches de funcionalidade saindo da dev.
 Copie o prompt da fase para o Claude Code (ele já lê o `CLAUDE.md` sozinho).
 
-| Fase | Branch | Entrega |
+Duas trilhas:
+
+- **Trilha do Claude Code (dados):** fases 0 a 9 — banco, tabelas e dados fictícios
+- **Trilha do Mateus (estudo):** consultas SQL e painéis Python de cada setor, feitos à mão,
+  depois que o setor tiver dados
+
+| Fase | Claude Code gera | Depois eu pratico |
 |---|---|---|
-| 0 | `chore/infra` | Docker, banco, `shared/`, orquestrador, app de painéis vazio |
-| 1 | `feat/comum` | Cadastros base |
-| 2 | `feat/manutencao` | Manutenção + painel |
-| 3 | `feat/almoxarifado-compras` | Almoxarifado e compras + painéis |
-| 4 | `feat/abastecimento` | Abastecimento + painel |
-| 5 | `feat/operacao` | Operação rodoviária e portuária + painéis |
-| 6 | `feat/faturamento-financeiro` | Faturamento e financeiro + painéis |
-| 7 | `feat/rh-ponto` | RH e ponto + painel |
-| 8 | `feat/contabilidade` | Contabilidade (integra tudo) + painel DRE |
-| 9 | `feat/volume-total` | Geração na escala 1.0, índices, tuning |
-| 10 | `docs/portfolio` | README final, prints dos painéis, diagrama |
+| 0 | Docker, banco, `shared/`, orquestrador | Conectar no banco pelo VS Code/SSMS |
+| 1 | Cadastros base | Consultas simples (SELECT, WHERE, ORDER BY) |
+| 2 | Manutenção | Joins, GROUP BY, custos; painel de manutenção |
+| 3 | Almoxarifado e compras | Subconsultas, CTEs; painéis de estoque e compras |
+| 4 | Abastecimento | Window functions (LAG para km/l); painel de abastecimento |
+| 5 | Operação rodoviária e portuária | Datas e horas, sobreposição; painéis de operação |
+| 6 | Faturamento e financeiro | Aging, CASE WHEN; painéis financeiros |
+| 7 | RH e ponto | Agregações por período; painel de RH |
+| 8 | Contabilidade | DRE com PIVOT; painel DRE |
+| 9 | Volume total (escala 1.0) | Performance: índices, plano de execução |
+| 10 | — | README final de portfólio com prints dos meus painéis |
 
 ---
 
@@ -31,7 +37,6 @@ Leia o CLAUDE.md e os docs. Execute a Fase 0:
   aplicar exclusão lógica em ~1%, CNPJ/CPF válidos fictícios, carga em lote)
 - gerador/main.py com argumentos --escala e --setores, chamando os setores na ordem
   de dependência e medindo tempo de cada um
-- paineis/app.py (Streamlit) com menu lateral que importa o render() de cada setor
 - tests/ com pytest configurado
 Me mostre como subir o Docker e testar a conexão.
 ```
@@ -47,15 +52,15 @@ Valide com --escala 0.01 e mostre o resultado do 90_conferencia.sql.
 
 ```
 Execute a Fase 2 seguindo setores/01_manutencao/README.md. Atenção especial:
-os 5 custos da STJ devem ser a soma da STL por tipo de insumo. Crie o painel
-de manutenção com os KPIs do README. Valide com --escala 0.01.
+os 5 custos da STJ devem ser a soma da STL por tipo de insumo.
+NÃO crie painel nem consultas de estudo. Valide com --escala 0.01.
 ```
 
 ## Fases 3 a 8
 
 ```
 Execute a Fase N seguindo setores/<setor>/README.md: DDL, gerador ligado às
-tabelas já existentes, conferências de coerência, consultas de estudo e painel.
+tabelas já existentes e conferências de coerência. NÃO crie painel nem consultas de estudo.
 Valide com --escala 0.01 antes de qualquer outra coisa.
 ```
 
@@ -67,9 +72,9 @@ carga e recrie no fim; use BCP se fast_executemany ficar lento. Rode todas as
 conferências e me mostre tempos e tamanho do banco.
 ```
 
-## Fase 10 — Portfólio
+## Fase 10 — Portfólio (eu faço)
 
 ```
-Atualize o README com descrição, diagrama dos setores (mermaid), prints dos
-painéis em docs/img/, exemplos de consultas SQL e o que aprendi em cada fase.
+(Feita por mim.) README com descrição, diagrama dos setores, prints dos meus
+painéis em docs/img/, minhas melhores consultas e o que aprendi em cada fase.
 ```
